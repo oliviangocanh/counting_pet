@@ -3,72 +3,76 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>🐾 Đếm Thú Cưng - Game Học Sinh</title>
+  <meta name="description" content="Game dem thu cung - Nguoi choi dua voi AI de dem so cho va meo trong anh" />
+  <meta name="theme-color" content="#4682b4" />
+  <title>Dem Thu Cung - Game Hoc Sinh</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-
-  <!-- MENU -->
-  <div id="screen-menu" class="screen active">
-    <h1>🐾 GAME ĐẾM THÚ CƯNG</h1>
-    <p class="subtitle">Người vs Người Máy</p>
-    <div class="vs-row">
-      <div class="avatar blue">NGƯỜI</div>
-      <span class="vs-text">VS</span>
-      <div class="avatar green">AI</div>
-    </div>
-    <div id="menu-score" class="score-display hidden"></div>
-    <button id="btn-start" class="btn btn-blue">BẮT ĐẦU CHƠI</button>
-    <p class="hint">Đếm số chó và mèo trong ảnh!</p>
-  </div>
-
-  <!-- LOADING -->
-  <div id="screen-loading" class="screen">
-    <div class="loading-box">
-      <div class="spinner"></div>
-      <p id="loading-text">Đang tải ảnh...</p>
-      <p class="loading-sub">AI đang phân tích...</p>
-    </div>
-  </div>
-
-  <!-- PLAYING -->
-  <div id="screen-playing" class="screen">
-    <div id="round-info" class="round-info"></div>
-    <div class="image-frame">
-      <img id="game-image" src="" alt="Ảnh thú cưng" />
-    </div>
-    <p class="question">Có bao nhiêu con vật trong ảnh?</p>
-    <p class="hint">(Nhấn ENTER hoặc bấm nút để xác nhận)</p>
-    <div class="input-row">
-      <div class="avatar small blue">BẠN</div>
-      <input id="player-input" type="number" min="0" max="99" placeholder="?" />
-      <div class="avatar small green">AI<br/><span>?</span></div>
-    </div>
-    <button id="btn-confirm" class="btn btn-blue">XÁC NHẬN</button>
-  </div>
-
-  <!-- RESULT -->
-  <div id="screen-result" class="screen">
-    <div id="result-round-info" class="round-info"></div>
-    <div class="image-frame">
-      <canvas id="annotated-canvas"></canvas>
-    </div>
-    <p id="correct-answer" class="correct-answer"></p>
-    <p id="animal-detail" class="animal-detail"></p>
-    <div class="result-cards">
-      <div id="card-player" class="result-card">
-        <span class="card-label">BẠN</span>
-        <span id="player-answer-text" class="card-answer"></span>
+  <main role="main">
+    <!-- MENU -->
+    <section id="screen-menu" class="screen active" role="region" aria-label="Menu chinh">
+      <h1>GAME DEM THU CUNG</h1>
+      <p class="subtitle">Nguoi vs Nguoi May</p>
+      <div class="vs-row" aria-hidden="true">
+        <div class="avatar blue">NGUOI</div>
+        <span class="vs-text">VS</span>
+        <div class="avatar green">AI</div>
       </div>
-      <div id="card-ai" class="result-card">
-        <span class="card-label">AI</span>
-        <span id="ai-answer-text" class="card-answer"></span>
+      <div id="menu-score" class="score-display hidden" role="status" aria-live="polite"></div>
+      <button id="btn-start" class="btn btn-blue" type="button">BAT DAU CHOI</button>
+      <p class="hint">Dem so cho va meo trong anh!</p>
+    </section>
+
+    <!-- LOADING -->
+    <section id="screen-loading" class="screen" role="region" aria-label="Dang tai">
+      <div class="loading-box" aria-busy="true">
+        <div class="spinner" role="status" aria-label="Dang xu ly"></div>
+        <p id="loading-text" aria-live="polite">Dang tai anh...</p>
+        <p class="loading-sub">AI dang phan tich...</p>
       </div>
-    </div>
-    <p id="result-message" class="result-message"></p>
-    <p id="total-score" class="total-score"></p>
-    <button id="btn-next" class="btn btn-blue"></button>
-  </div>
+    </section>
+
+    <!-- PLAYING -->
+    <section id="screen-playing" class="screen" role="region" aria-label="Vong choi">
+      <div id="round-info" class="round-info" role="status"></div>
+      <figure class="image-frame">
+        <img id="game-image" src="" alt="Anh chua cho va meo can dem" crossorigin="anonymous" />
+      </figure>
+      <p class="question">Co bao nhieu con vat trong anh?</p>
+      <p class="hint">(Nhan ENTER hoac bam nut de xac nhan)</p>
+      <div class="input-row">
+        <div class="avatar small blue" aria-hidden="true">BAN</div>
+        <label for="player-input" class="sr-only">Nhap so con vat</label>
+        <input id="player-input" type="number" min="0" max="99" placeholder="?" inputmode="numeric" autocomplete="off" />
+        <div class="avatar small green" aria-hidden="true">AI<br/><span>?</span></div>
+      </div>
+      <button id="btn-confirm" class="btn btn-blue" type="button">XAC NHAN</button>
+    </section>
+
+    <!-- RESULT -->
+    <section id="screen-result" class="screen" role="region" aria-label="Ket qua">
+      <div id="result-round-info" class="round-info" role="status"></div>
+      <figure class="image-frame">
+        <canvas id="annotated-canvas" role="img" aria-label="Anh ket qua voi cac con vat duoc danh dau"></canvas>
+      </figure>
+      <p id="correct-answer" class="correct-answer" role="status"></p>
+      <p id="animal-detail" class="animal-detail"></p>
+      <div class="result-cards" role="group" aria-label="Ket qua nguoi choi va AI">
+        <article id="card-player" class="result-card">
+          <span class="card-label">BAN</span>
+          <span id="player-answer-text" class="card-answer"></span>
+        </article>
+        <article id="card-ai" class="result-card">
+          <span class="card-label">AI</span>
+          <span id="ai-answer-text" class="card-answer"></span>
+        </article>
+      </div>
+      <p id="result-message" class="result-message" role="status" aria-live="polite"></p>
+      <p id="total-score" class="total-score"></p>
+      <button id="btn-next" class="btn btn-blue" type="button"></button>
+    </section>
+  </main>
 
   <script src="game.js"></script>
 </body>
