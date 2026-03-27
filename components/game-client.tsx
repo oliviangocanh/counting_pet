@@ -27,7 +27,7 @@ export function GameClient() {
   const [scoreAI, setScoreAI] = useState(0);
   const [roundNum, setRoundNum] = useState(0);
   const [currentImage, setCurrentImage] = useState<string | null>(null);
-  const [loadingText, setLoadingText] = useState("Dang tai anh...");
+  const [loadingText, setLoadingText] = useState("Đang tải ảnh...");
   const [roundResult, setRoundResult] = useState<RoundResult | null>(null);
   const [lastGameScore, setLastGameScore] = useState<{ player: number; ai: number } | null>(null);
   
@@ -63,7 +63,7 @@ export function GameClient() {
 
   const startRound = useCallback(() => {
     setScreen("loading");
-    setLoadingText("Dang tai anh...");
+    setLoadingText("Đang tải ảnh...");
     
     const imageName = getRandomImage();
     usedImagesRef.current.push(imageName);
@@ -71,7 +71,7 @@ export function GameClient() {
     
     // Simulate loading
     setTimeout(() => {
-      setLoadingText("AI dang phan tich...");
+      setLoadingText("AI đang phân tích...");
       setTimeout(() => {
         setScreen("playing");
       }, 800);

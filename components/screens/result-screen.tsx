@@ -15,9 +15,9 @@ interface ResultScreenProps {
 }
 
 function getScoreInfo(diff: number): { points: number; emoji: string } {
-  if (diff === 0) return { points: 10, emoji: "Chinh xac!" };
-  if (diff <= 1) return { points: 5, emoji: "Gan dung!" };
-  return { points: 0, emoji: "Sai roi!" };
+  if (diff === 0) return { points: 10, emoji: "Chính xác!" };
+  if (diff <= 1) return { points: 5, emoji: "Gần đúng!" };
+  return { points: 0, emoji: "Sai rồi!" };
 }
 
 function getCardClass(diff: number): string {
@@ -42,15 +42,15 @@ export function ResultScreen({
   const aiInfo = getScoreInfo(aiDiff);
 
   return (
-    <section className={styles.screen} role="region" aria-label="Ket qua">
+    <section className={styles.screen} role="region" aria-label="Kết quả">
       <div className={styles.roundInfo} role="status">
-        Vong {roundNum}/{maxRounds}
+        Vòng {roundNum}/{maxRounds}
       </div>
       
       <figure className={styles.imageFrame}>
         <Image
           src={result.annotatedImage}
-          alt="Anh ket qua voi cac con vat duoc danh dau"
+          alt="Ảnh kết quả với các con vật được đánh dấu"
           width={480}
           height={320}
           style={{ objectFit: "contain", maxHeight: "320px", width: "auto" }}
@@ -58,23 +58,23 @@ export function ResultScreen({
       </figure>
       
       <p className={styles.correctAnswer} role="status">
-        Dap an dung: {result.correct} con vat
+        Đáp án đúng: {result.correct} con vật
       </p>
       <p className={styles.animalDetail}>
-        Chi tiet: Cho {result.dog} | Meo {result.cat}
+        Chi tiết: Chó {result.dog} | Mèo {result.cat}
       </p>
       
-      <div className={styles.resultCards} role="group" aria-label="Ket qua nguoi choi va AI">
+      <div className={styles.resultCards} role="group" aria-label="Kết quả người chơi và AI">
         <article className={`${styles.resultCard} ${getCardClass(playerDiff)}`}>
-          <span className={styles.cardLabel}>BAN</span>
+          <span className={styles.cardLabel}>BẠN</span>
           <span className={styles.cardAnswer}>
-            Tra loi: {result.playerAnswer} (+{playerInfo.points})
+            Trả lời: {result.playerAnswer} (+{playerInfo.points})
           </span>
         </article>
         <article className={`${styles.resultCard} ${getCardClass(aiDiff)}`}>
           <span className={styles.cardLabel}>AI</span>
           <span className={styles.cardAnswer}>
-            Tra loi: {result.aiGuess} (+{aiInfo.points})
+            Trả lời: {result.aiGuess} (+{aiInfo.points})
           </span>
         </article>
       </div>
@@ -83,7 +83,7 @@ export function ResultScreen({
         {playerInfo.emoji}
       </p>
       <p className={styles.totalScore}>
-        Tong diem: Ban {scorePlayer} - AI {scoreAI}
+        Tổng điểm: Bạn {scorePlayer} - AI {scoreAI}
       </p>
       
       <button
@@ -91,7 +91,7 @@ export function ResultScreen({
         className={`${styles.btn} ${styles.btnBlue}`}
         type="button"
       >
-        {isLastRound ? "VE MENU" : "VONG TIEP THEO"}
+        {isLastRound ? "VỀ MENU" : "VÒNG TIẾP THEO"}
       </button>
     </section>
   );

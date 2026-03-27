@@ -52,15 +52,15 @@ export function PlayingScreen({
   };
 
   return (
-    <section className={styles.screen} role="region" aria-label="Vong choi">
+    <section className={styles.screen} role="region" aria-label="Vòng chơi">
       <div className={styles.roundInfo} role="status">
-        Vong {roundNum}/{maxRounds} | Diem: Ban {scorePlayer} - AI {scoreAI}
+        Vòng {roundNum}/{maxRounds} | Điểm: Bạn {scorePlayer} - AI {scoreAI}
       </div>
       
       <figure className={styles.imageFrame}>
         <Image
           src={imageSrc}
-          alt="Anh chua cho va meo can dem"
+          alt="Ảnh chứa chó và mèo cần đếm"
           width={480}
           height={320}
           style={{ objectFit: "contain", maxHeight: "320px", width: "auto" }}
@@ -68,14 +68,14 @@ export function PlayingScreen({
         />
       </figure>
       
-      <p className={styles.question}>Co bao nhieu con vat trong anh?</p>
-      <p className={styles.hint}>(Nhan ENTER hoac bam nut de xac nhan)</p>
+      <p className={styles.question}>Có bao nhiêu con vật trong ảnh?</p>
+      <p className={styles.hint}>(Nhấn ENTER hoặc bấm nút để xác nhận)</p>
       
       <div className={styles.inputRow}>
         <div className={`${styles.avatar} ${styles.avatarSmall} ${styles.avatarBlue}`} aria-hidden="true">
-          BAN
+          BẠN
         </div>
-        <label htmlFor="player-input" className="sr-only">Nhap so con vat</label>
+        <label htmlFor="player-input" className="sr-only">Nhập số con vật</label>
         <input
           ref={inputRef}
           id="player-input"
@@ -102,7 +102,7 @@ export function PlayingScreen({
         type="button"
         disabled={isProcessing}
       >
-        {isProcessing ? "DANG XU LY..." : "XAC NHAN"}
+        {isProcessing ? "ĐANG XỬ LÝ..." : "XÁC NHẬN"}
       </button>
     </section>
   );

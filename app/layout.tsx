@@ -1,9 +1,16 @@
 import type { Metadata, Viewport } from "next";
+import { Nunito } from "next/font/google";
 import "./globals.css";
 
+const nunito = Nunito({ 
+  subsets: ["latin", "vietnamese"],
+  weight: ["400", "600", "700", "800"],
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "Dem Thu Cung - Game Hoc Sinh",
-  description: "Game dem thu cung - Nguoi choi dua voi AI de dem so cho va meo trong anh",
+  title: "Đếm Thú Cưng - Game Học Sinh",
+  description: "Game đếm thú cưng - Người chơi đua với AI để đếm số chó và mèo trong ảnh",
 };
 
 export const viewport: Viewport = {
@@ -19,7 +26,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="vi">
-      <body>{children}</body>
+      <body className={nunito.className}>{children}</body>
     </html>
   );
 }
