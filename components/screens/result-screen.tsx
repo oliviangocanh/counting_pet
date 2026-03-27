@@ -1,17 +1,20 @@
 "use client";
 
 import Image from "next/image";
+import { GameMode, RoundResult } from "@/lib/game-types";
+import { StreakDisplay } from "../ui/streak-display";
 import styles from "../game.module.css";
-import type { RoundResult } from "../game-client";
 
 interface ResultScreenProps {
   roundNum: number;
-  maxRounds: number;
+  maxRounds?: number;
   result: RoundResult;
   scorePlayer: number;
   scoreAI: number;
   isLastRound: boolean;
   onNext: () => void;
+  gameMode: GameMode;
+  streak?: number;
 }
 
 function getScoreInfo(diff: number): { points: number; emoji: string } {
@@ -34,18 +37,27 @@ export function ResultScreen({
   scoreAI,
   isLastRound,
   onNext,
+  gameMode,
+  streak,
 }: ResultScreenProps) {
   const playerDiff = Math.abs(result.playerAnswer - result.correct);
   const aiDiff = Math.abs(result.aiGuess - result.correct);
   
   const playerInfo = getScoreInfo(playerDiff);
   const aiInfo = getScoreInfo(aiDiff);
+  
+  const isEndlessGameOver = gameMode === "endless" && playerDiff > 1;
 
   return (
     <section className={styles.screen} role="region" aria-label="Kết quả">
       <div className={styles.roundInfo} role="status">
-        Vòng {roundNum}/{maxRounds}
+        {maxRounds ? `Vòng ${roundNum}/${maxRounds}` : `Vòng ${roundNum}`}
       </div>
+      
+      {/* Streak display for Endless mode */}
+      {gameMode === "endless" && streak !== undefined && !isEndlessGameOver && (
+        <StreakDisplay streak={streak} />
+      )}
       
       <figure className={styles.imageFrame}>
         <Image
@@ -80,7 +92,7 @@ export function ResultScreen({
       </div>
       
       <p className={styles.resultMessage} role="status" aria-live="polite">
-        {playerInfo.emoji}
+        {isEndlessGameOver ? "Game Over!" : playerInfo.emoji}
       </p>
       <p className={styles.totalScore}>
         Tổng điểm: Bạn {scorePlayer} - AI {scoreAI}
@@ -91,7 +103,7 @@ export function ResultScreen({
         className={`${styles.btn} ${styles.btnBlue}`}
         type="button"
       >
-        {isLastRound ? "VỀ MENU" : "VÒNG TIẾP THEO"}
+        {isLastRound || isEndlessGameOver ? "XEM KẾT QUẢ" : "VÒNG TIẾP THEO"}
       </button>
     </section>
   );
