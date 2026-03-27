@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🐾 Đếm Thú Cưng - Game Học Sinh</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- MENU -->
+  <div id="screen-menu" class="screen active">
+    <h1>🐾 GAME ĐẾM THÚ CƯNG</h1>
+    <p class="subtitle">Người vs Người Máy</p>
+    <div class="vs-row">
+      <div class="avatar blue">NGƯỜI</div>
+      <span class="vs-text">VS</span>
+      <div class="avatar green">AI</div>
+    </div>
+    <div id="menu-score" class="score-display hidden"></div>
+    <button id="btn-start" class="btn btn-blue">BẮT ĐẦU CHƠI</button>
+    <p class="hint">Đếm số chó và mèo trong ảnh!</p>
+  </div>
+
+  <!-- LOADING -->
+  <div id="screen-loading" class="screen">
+    <div class="loading-box">
+      <div class="spinner"></div>
+      <p id="loading-text">Đang tải ảnh...</p>
+      <p class="loading-sub">AI đang phân tích...</p>
+    </div>
+  </div>
+
+  <!-- PLAYING -->
+  <div id="screen-playing" class="screen">
+    <div id="round-info" class="round-info"></div>
+    <div class="image-frame">
+      <img id="game-image" src="" alt="Ảnh thú cưng" />
+    </div>
+    <p class="question">Có bao nhiêu con vật trong ảnh?</p>
+    <p class="hint">(Nhấn ENTER hoặc bấm nút để xác nhận)</p>
+    <div class="input-row">
+      <div class="avatar small blue">BẠN</div>
+      <input id="player-input" type="number" min="0" max="99" placeholder="?" />
+      <div class="avatar small green">AI<br/><span>?</span></div>
+    </div>
+    <button id="btn-confirm" class="btn btn-blue">XÁC NHẬN</button>
+  </div>
+
+  <!-- RESULT -->
+  <div id="screen-result" class="screen">
+    <div id="result-round-info" class="round-info"></div>
+    <div class="image-frame">
+      <canvas id="annotated-canvas"></canvas>
+    </div>
+    <p id="correct-answer" class="correct-answer"></p>
+    <p id="animal-detail" class="animal-detail"></p>
+    <div class="result-cards">
+      <div id="card-player" class="result-card">
+        <span class="card-label">BẠN</span>
+        <span id="player-answer-text" class="card-answer"></span>
+      </div>
+      <div id="card-ai" class="result-card">
+        <span class="card-label">AI</span>
+        <span id="ai-answer-text" class="card-answer"></span>
+      </div>
+    </div>
+    <p id="result-message" class="result-message"></p>
+    <p id="total-score" class="total-score"></p>
+    <button id="btn-next" class="btn btn-blue"></button>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

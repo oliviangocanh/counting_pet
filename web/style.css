@@ -1,0 +1,158 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+  background: #f5f5f5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.screen {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 560px;
+  padding: 32px 24px;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+  animation: fadeIn 0.3s ease;
+}
+.screen.active { display: flex; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+h1 { font-size: 2rem; color: #4682b4; text-align: center; }
+.subtitle { color: #555; font-size: 1.1rem; }
+
+/* VS row */
+.vs-row {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin: 8px 0;
+}
+.vs-text { font-size: 2rem; font-weight: bold; color: #dc5050; }
+
+/* Avatars */
+.avatar {
+  width: 90px; height: 90px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: bold; font-size: 1rem; color: #fff;
+  text-align: center;
+}
+.avatar.blue  { background: #4682b4; }
+.avatar.green { background: #3cb371; border-radius: 12px; }
+.avatar.small { width: 60px; height: 60px; font-size: 0.85rem; }
+
+/* Buttons */
+.btn {
+  padding: 14px 40px;
+  border: none; border-radius: 12px;
+  font-size: 1.1rem; font-weight: bold;
+  color: #fff; cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+.btn:active { transform: scale(0.97); }
+.btn-blue { background: #4682b4; }
+.btn-blue:hover { background: #3267a0; }
+
+.hint { color: #aaa; font-size: 0.9rem; }
+
+.score-display {
+  font-size: 1.1rem; color: #333;
+  background: #f0f4f8; padding: 8px 20px;
+  border-radius: 8px;
+}
+.hidden { display: none !important; }
+
+/* Loading */
+.loading-box {
+  display: flex; flex-direction: column;
+  align-items: center; gap: 16px;
+}
+.spinner {
+  width: 56px; height: 56px;
+  border: 6px solid #e0e0e0;
+  border-top-color: #4682b4;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+#loading-text { font-size: 1.3rem; color: #4682b4; font-weight: bold; }
+.loading-sub  { color: #aaa; }
+
+/* Playing */
+.round-info {
+  font-size: 0.95rem; color: #888;
+  background: #f5f5f5; padding: 6px 16px;
+  border-radius: 8px; width: 100%; text-align: center;
+}
+.image-frame {
+  width: 100%; max-width: 480px;
+  border: 3px solid #ddd; border-radius: 10px;
+  overflow: hidden; background: #eee;
+  display: flex; justify-content: center; align-items: center;
+  min-height: 200px;
+}
+.image-frame img, .image-frame canvas {
+  max-width: 100%; max-height: 320px;
+  display: block; object-fit: contain;
+}
+.question { font-size: 1.15rem; color: #222; font-weight: 600; }
+
+.input-row {
+  display: flex; align-items: center; gap: 16px;
+}
+#player-input {
+  width: 100px; height: 56px;
+  font-size: 1.8rem; text-align: center;
+  border: 2px solid #4682b4; border-radius: 10px;
+  outline: none;
+}
+#player-input:focus { border-color: #3267a0; box-shadow: 0 0 0 3px rgba(70,130,180,0.2); }
+
+/* Result */
+.correct-answer { font-size: 1.4rem; font-weight: bold; color: #222; }
+.animal-detail  { color: #888; font-size: 0.95rem; }
+
+.result-cards {
+  display: flex; gap: 16px; width: 100%;
+}
+.result-card {
+  flex: 1; padding: 16px;
+  border-radius: 12px; background: #dc5050;
+  display: flex; flex-direction: column;
+  align-items: center; gap: 6px;
+}
+.result-card.green { background: #3cb371; }
+.result-card.correct { background: #3cb371; }
+.result-card.close   { background: #f0c040; }
+.card-label  { color: #fff; font-size: 0.85rem; font-weight: bold; }
+.card-answer { color: #fff; font-size: 1.2rem; font-weight: bold; }
+
+.result-message { font-size: 1.1rem; color: #4682b4; font-weight: 600; }
+.total-score    { font-size: 0.95rem; color: #555; }
+
+/* Verify section */
+.ai-guess     { color: #3cb371; font-weight: 600; font-size: 1rem; }
+.player-guess { color: #4682b4; font-weight: 600; font-size: 1rem; }
+
+#verify-section .input-row { gap: 12px; }
+#correct-input {
+  width: 80px; height: 50px;
+  font-size: 1.6rem; text-align: center;
+  border: 2px solid #4682b4; border-radius: 10px;
+  outline: none;
+}
+#correct-input:focus { border-color: #3267a0; box-shadow: 0 0 0 3px rgba(70,130,180,0.2); }
+
+.result-card.wrong { background: #dc5050; }

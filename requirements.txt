@@ -1,0 +1,5 @@
+pygame
+inference[yolov8]
+supervision
+opencv-python
+Pillow
